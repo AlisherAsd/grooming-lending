@@ -1,0 +1,345 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+section {
+  scroll-margin-top: 90px;
+  scroll-snap-align: start;
+}
+
+/* Плавное появление секций при прокрутке */
+@media (prefers-reduced-motion: no-preference) {
+  .js section {
+    opacity: 0;
+    transform: translateY(48px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .js section.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Первая картинка выезжает слева */
+  .js .logo {
+    opacity: 0;
+    transform: translateX(-140px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s,
+      transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s;
+  }
+
+  /* Вторая картинка выезжает справа */
+  .js .main__image {
+    opacity: 0;
+    transform: translateX(140px);
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s,
+      transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s;
+  }
+
+  .js #home.is-visible .logo,
+  .js #about.is-visible .main__image {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+}
+
+body {
+  font-family: "Oswald", Arial, sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+h1,
+h2 {
+  font-family: "Oswald", Arial, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.head {
+  position: relative;
+  box-sizing: border-box;
+  height: 640px;
+  background-color: #aae0ff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(24px, 4vw, 64px);
+  padding: 0;
+  overflow: hidden;
+}
+
+.logo {
+  display: block;
+  width: 495px;
+  height: auto;
+  max-width: none;
+  flex-shrink: 0;
+}
+
+.head__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  min-width: 0;
+  max-width: 630px;
+  margin-inline: auto;
+}
+
+.head__title {
+  width: 100%;
+  max-width: 630px;
+  min-width: 0;
+  margin: 0;
+  font-family: "Oswald", Arial, sans-serif;
+  font-size: clamp(48px, 10vw, 120px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: #ffffff;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.head__button,
+.main__button {
+  padding: 16px 34px;
+  border: 0;
+  border-radius: 999px;
+  background-color: #0b2b3a;
+  color: #ffffff;
+  font-family: "Oswald", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.head__button:hover,
+.main__button:hover {
+  background-color: #14384a;
+  transform: translateY(-2px);
+}
+
+.head__button:focus-visible,
+.main__button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: transparent;
+}
+
+.site-header ul {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 38px;
+  font-weight: 600;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 8px;
+  color: #14384a;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: #0b2b3a;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.nav-link.active {
+  color: #0b2b3a;
+  background-color: #ffffff;
+}
+
+.main {
+  box-sizing: border-box;
+  height: 520px;
+  background-color: #ffe4ec;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 4vw, 64px);
+  overflow: hidden;
+}
+
+.main__content {
+  flex: 1;
+  max-width: 600px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.main__content h1 {
+  font-size: 48px;
+  line-height: 1.15;
+}
+
+.main__content p {
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.main__image {
+  display: block;
+  align-self: flex-end; /* прижата к низу секции */
+  width: 480px;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1051px) {
+  .main__content {
+    box-sizing: border-box;
+    padding-left: 56px; /* отступ слева у текста на ПК */
+  }
+}
+
+.service {
+  height: 260px;
+}
+
+.works {
+  height: 560px;
+}
+
+@media (max-width: 1050px) {
+  .head {
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 24px;
+    padding: 0 16px 40px 0;
+  }
+
+  /* Картинка сохраняет исходные 495px и обрезается справа на узких экранах */
+  .logo {
+    position: static;
+    transform: none;
+    width: 495px;
+    max-width: none;
+    margin: 0;
+  }
+
+  .head__content {
+    width: 100%;
+    max-width: none;
+    align-items: center;
+  }
+
+  .head__title {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    font-size: 64px;
+    line-height: 1.05;
+    text-align: center;
+    text-shadow: none;
+  }
+
+  .main {
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 40px 16px 0;
+  }
+
+  .main__content {
+    max-width: none;
+    align-items: center;
+    text-align: center;
+  }
+
+  .main__content h1 {
+    font-size: 42px;
+  }
+
+  .main__image {
+    align-self: flex-end;
+    width: 480px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .site-header ul {
+    margin: 0 auto;
+    justify-content: space-around;
+    gap: 0px;
+    padding: 10px;
+    font-size: 14px;
+    max-width: 400px;
+  }
+
+  .head {
+    padding: 0 0 40px;
+  }
+
+  .main {
+    padding: 40px 0 0;
+  }
+
+  /* На телефоне картинка сверху справа, текст под ней */
+  .main__image {
+    order: -1;
+    width: 480px;
+    max-width: calc(100% - 16px);
+    margin-right: 16px;
+  }
+
+  .main__content {
+    padding: 0 16px;
+  }
+
+  .main__content h1 {
+    font-size: 40px;
+  }
+}
