@@ -61,14 +61,14 @@ section {
 }
 
 body {
-  font-family: "Oswald", Arial, sans-serif;
+  font-family: "Neucha", Arial, sans-serif;
   color: #333;
   line-height: 1.6;
 }
 
 h1,
 h2 {
-  font-family: "Oswald", Arial, sans-serif;
+  font-family: "Neucha", Arial, sans-serif;
 }
 
 .container {
@@ -79,8 +79,6 @@ h2 {
 .head {
   position: relative;
   box-sizing: border-box;
-  height: 640px;
-  background-color: #aae0ff;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -90,6 +88,8 @@ h2 {
 }
 
 .logo {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 495px;
   height: auto;
@@ -97,7 +97,21 @@ h2 {
   flex-shrink: 0;
 }
 
+/* Сердечки за первой картинкой, выглядывают справа */
+.head__decor {
+  position: absolute;
+  top: -230px;
+  left: -50px;
+  width: 1100px;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
 .head__content {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -113,43 +127,12 @@ h2 {
   max-width: 630px;
   min-width: 0;
   margin: 0;
-  font-family: "Oswald", Arial, sans-serif;
+  font-family: "Neucha", Arial, sans-serif;
   font-size: clamp(48px, 10vw, 120px);
   line-height: 1.05;
   font-weight: 700;
-  color: #ffffff;
   overflow-wrap: break-word;
   text-wrap: balance;
-}
-
-.head__button,
-.main__button {
-  padding: 16px 34px;
-  border: 0;
-  border-radius: 999px;
-  background-color: #0b2b3a;
-  color: #ffffff;
-  font-family: "Oswald", Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.head__button:hover,
-.main__button:hover {
-  background-color: #14384a;
-  transform: translateY(-2px);
-}
-
-.head__button:focus-visible,
-.main__button:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 3px;
 }
 
 .site-header {
@@ -161,13 +144,35 @@ h2 {
   background-color: transparent;
 }
 
+.site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-right: 38px;
+}
+
 .site-header ul {
   list-style: none;
   display: flex;
   gap: 10px;
   align-items: center;
-  padding: 14px 38px;
+  padding: 14px 0 14px 38px;
   font-weight: 600;
+}
+
+.nav-phone {
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: #14384a;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-phone:hover {
+  color: #0b2b3a;
+  text-decoration: underline;
 }
 
 .nav-link {
@@ -193,9 +198,8 @@ h2 {
 }
 
 .main {
+  position: relative;
   box-sizing: border-box;
-  height: 520px;
-  background-color: #ffe4ec;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -204,6 +208,8 @@ h2 {
 }
 
 .main__content {
+  position: relative;
+  z-index: 1;
   flex: 1;
   max-width: 600px;
   min-width: 0;
@@ -224,6 +230,8 @@ h2 {
 }
 
 .main__image {
+  position: relative;
+  z-index: 1;
   display: block;
   align-self: flex-end; /* прижата к низу секции */
   width: 480px;
@@ -232,7 +240,31 @@ h2 {
   flex-shrink: 0;
 }
 
+/* Солнце за второй картинкой, выглядывает слева */
+.main__decor {
+  position: absolute;
+  right: 40px;
+  bottom: 0;
+  width: 520px;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
 @media (min-width: 1051px) {
+  .head {
+    min-height: 640px;
+  }
+
+  .main {
+    min-height: 520px;
+  }
+
+  .works {
+    min-height: 560px;
+  }
+
   .main__content {
     box-sizing: border-box;
     padding-left: 56px; /* отступ слева у текста на ПК */
@@ -240,14 +272,215 @@ h2 {
 }
 
 .service {
-  height: 260px;
+  box-sizing: border-box;
+  min-height: 260px;
+  padding: 60px 0 80px;
+  text-align: center;
+}
+
+.service__title {
+  font-size: 56px;
+  line-height: 1.1;
+  color: #0b2b3a;
+}
+
+.service__list {
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: 40px;
+}
+
+.service__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.service__image {
+  display: block;
+  width: clamp(120px, 16vw, 200px);
+  height: auto;
+}
+
+.service__caption {
+  font-size: 28px;
+  line-height: 1.2;
+  color: #0b2b3a;
 }
 
 .works {
-  height: 560px;
+  box-sizing: border-box;
+  min-height: 320px;
+  padding: 60px 0 100px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.works__title {
+  font-size: 56px;
+  line-height: 1.1;
+  color: #0b2b3a;
+}
+
+.works__list {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  margin-top: 70px;
+}
+
+.works__pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.works-card {
+  position: relative;
+  box-sizing: border-box;
+  width: clamp(180px, 30vw, 320px);
+  min-height: clamp(300px, 40vw, 400px);
+  padding: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 18px 45px rgba(11, 43, 58, 0.18);
+  transform: rotate(var(--angle));
+  transition:
+    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+.works-card--left {
+  --angle: -15deg;
+  background-color: #aae0ff;
+  z-index: 1;
+}
+
+.works-card--right {
+  --angle: 15deg;
+  margin-left: -60px;
+  background-color: #ffe4ec;
+  z-index: 2;
+}
+
+/* Блок, на который навели, выходит вперёд и увеличивается */
+.works-card:hover {
+  z-index: 5;
+  transform: translateY(-8px) rotate(var(--angle)) scale(1.06);
+  box-shadow: 0 28px 60px rgba(11, 43, 58, 0.28);
+}
+
+.works-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.works-card__title {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 2;
+  margin: 0;
+  padding: 6px 24px;
+  border-radius: 999px;
+  background-color: #ffffff;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.1;
+  color: #0b2b3a;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.contact {
+  box-sizing: border-box;
+  padding: 70px 0 80px;
+  background-color: #aae0ff;
+  text-align: center;
+}
+
+.contact__title {
+  font-size: 56px;
+  line-height: 1.1;
+  color: #0b2b3a;
+}
+
+.contact__links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.contact__link {
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(11, 43, 58, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.contact__link:hover {
+  transform: translateY(-4px);
+}
+
+.contact__icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact__phone {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #0b2b3a;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.contact__phone:hover {
+  border-bottom-color: currentColor;
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 200;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(11, 43, 58, 0.28);
+  transition: transform 0.2s ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.whatsapp-float img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (max-width: 1050px) {
+  .nav-phone {
+    display: none;
+  }
   .head {
     height: auto;
     flex-direction: column;
@@ -307,6 +540,45 @@ h2 {
     width: 480px;
     max-width: 100%;
   }
+
+  .service {
+    padding: 50px 16px 70px;
+  }
+
+  .service__title {
+    font-size: 46px;
+  }
+
+  .service__list {
+    gap: clamp(20px, 4vw, 48px);
+    margin-top: 32px;
+  }
+
+  .works {
+    padding: 50px 0 90px;
+  }
+
+  .works__title {
+    font-size: 46px;
+  }
+
+  .works__list {
+    gap: 70px;
+    margin-top: 60px;
+  }
+
+  .contact {
+    padding: 50px 16px 70px;
+  }
+
+  .contact__title {
+    font-size: 46px;
+  }
+
+  .contact__link {
+    width: 68px;
+    height: 68px;
+  }
 }
 
 @media (max-width: 576px) {
@@ -319,12 +591,24 @@ h2 {
     max-width: 400px;
   }
 
+  .site-header nav {
+    padding-right: 0;
+  }
+
+  .whatsapp-float {
+    right: 16px;
+    bottom: 16px;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+  }
+
   .head {
     padding: 0 0 40px;
   }
 
   .main {
-    padding: 40px 0 0;
+    padding: 40px 0;
   }
 
   /* На телефоне картинка сверху справа, текст под ней */
@@ -341,5 +625,84 @@ h2 {
 
   .main__content h1 {
     font-size: 40px;
+  }
+
+  /* Декор остаётся того же размера и просто уходит за фото */
+  .main__decor {
+    top: 0;
+    bottom: auto;
+  }
+
+  .service {
+    padding: 40px 16px 60px;
+  }
+
+  .service__title {
+    font-size: 38px;
+  }
+
+  .service__list {
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .service__image {
+    width: clamp(80px, 26vw, 120px);
+  }
+
+  .service__caption {
+    font-size: 20px;
+  }
+
+  .works {
+    padding: 40px 0 80px;
+  }
+
+  .works__title {
+    font-size: 38px;
+  }
+
+  .works__list {
+    gap: 50px;
+    margin-top: 50px;
+  }
+
+  .works-card {
+    width: clamp(150px, 42vw, 220px);
+    min-height: 280px;
+    padding: 0;
+  }
+
+  .works-card--right {
+    margin-left: -40px;
+  }
+
+  .contact {
+    padding: 40px 16px 60px;
+  }
+
+  .contact__title {
+    font-size: 38px;
+  }
+
+  .contact__links {
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .contact__link {
+    width: 64px;
+    height: 64px;
+  }
+
+  .contact__phone {
+    margin-top: 24px;
+    font-size: 22px;
+  }
+
+  .works-card__title {
+    bottom: 12px;
+    padding: 4px 16px;
+    font-size: 20px;
   }
 }

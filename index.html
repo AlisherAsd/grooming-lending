@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Neucha&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -25,18 +25,25 @@
             <li><a class="nav-link" href="#services">Услуги</a></li>
             <li><a class="nav-link" href="#works">Мои работы</a></li>
           </ul>
+
+          <a class="nav-phone" href="tel:+79954863853">
+            +7 995 486-38-53
+          </a>
         </nav>
       </div>
     </header>
 
     <div class="container">
       <section id="home" class="head">
+        <img
+          src="./assets/love.webp"
+          alt=""
+          aria-hidden="true"
+          class="head__decor"
+        />
         <img src="./assets/main.webp" alt="Йоркширский терьер" class="logo" />
         <div class="head__content">
           <h2 class="head__title">Уход за вашими любимцами 💖</h2>
-          <button class="head__button" type="button">
-            Записаться на приём
-          </button>
         </div>
       </section>
       <section id="about" class="main">
@@ -52,14 +59,144 @@
           </p>
         </div>
         <img
+          src="./assets/sun.webp"
+          alt=""
+          aria-hidden="true"
+          class="main__decor"
+        />
+        <img
           src="./assets/about.webp"
           alt="Elvina Ganieva со своим йорком"
           class="main__image"
         />
       </section>
-      <section id="services" class="service">service</section>
-      <section id="works" class="works">works</section>
+      <section id="services" class="service">
+        <h2 class="service__title">Мои услуги!</h2>
+
+        <div class="service__list">
+          <div class="service__item">
+            <img
+              src="./assets/washing.webp"
+              alt="Мытьё"
+              class="service__image"
+              loading="lazy"
+            />
+            <p class="service__caption">Мытьё</p>
+          </div>
+
+          <div class="service__item">
+            <img
+              src="./assets/haircut.webp"
+              alt="Стрижка"
+              class="service__image"
+              loading="lazy"
+            />
+            <p class="service__caption">Стрижка</p>
+          </div>
+
+          <div class="service__item">
+            <img
+              src="./assets/combing.webp"
+              alt="Вычёсывание"
+              class="service__image"
+              loading="lazy"
+            />
+            <p class="service__caption">Вычёсывание</p>
+          </div>
+        </div>
+      </section>
+      <section id="works" class="works">
+        <h2 class="works__title">Мои работы! 💖</h2>
+
+        <div class="works__list">
+          <div class="works__pair">
+            <article class="works-card works-card--left">
+              <img
+                src="./assets/works/1/before.jpg"
+                alt="Работа 1 — до ухода"
+                class="works-card__photo"
+                loading="lazy"
+              />
+              <h3 class="works-card__title">До</h3>
+            </article>
+
+            <article class="works-card works-card--right">
+              <img
+                src="./assets/works/1/after.jpg"
+                alt="Работа 1 — после ухода"
+                class="works-card__photo"
+                loading="lazy"
+              />
+              <h3 class="works-card__title">После</h3>
+            </article>
+          </div>
+
+          <div class="works__pair">
+            <article class="works-card works-card--left">
+              <img
+                src="./assets/works/2/before.jpg"
+                alt="Работа 2 — до ухода"
+                class="works-card__photo"
+                loading="lazy"
+              />
+              <h3 class="works-card__title">До</h3>
+            </article>
+
+            <article class="works-card works-card--right">
+              <img
+                src="./assets/works/2/after.jpg"
+                alt="Работа 2 — после ухода"
+                class="works-card__photo"
+                loading="lazy"
+              />
+              <h3 class="works-card__title">После</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <h2 class="contact__title">Записаться на услугу</h2>
+
+        <div class="contact__links">
+          <a
+            class="contact__link"
+            href="https://wa.me/79954863853?s=p"
+            target="_blank"
+            rel="noopener"
+            aria-label="Написать в WhatsApp"
+          >
+            <img
+              src="./assets/watsapp.webp"
+              alt="WhatsApp"
+              class="contact__icon"
+            />
+          </a>
+
+          <a
+            class="contact__link"
+            href="tel:+79954863853"
+            aria-label="Позвонить"
+          >
+            <img src="./assets/phone.webp" alt="Телефон" class="contact__icon" />
+          </a>
+        </div>
+
+        <a class="contact__phone" href="tel:+79954863853">
+          +7 995 486-38-53
+        </a>
+      </section>
     </div>
+
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/79954863853?s=p"
+      target="_blank"
+      rel="noopener"
+      aria-label="Написать в WhatsApp"
+    >
+      <img src="./assets/watsapp.webp" alt="WhatsApp" />
+    </a>
 
     <script src="script.js"></script>
   </body>
